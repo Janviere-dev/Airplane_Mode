@@ -1,0 +1,8 @@
+// Copyright (c) 2026, Janviere and contributors
+// For license information, please see license.txt
+
+// frappe.ui.form.on("Source Airport", {
+// 	refresh(frm) {
+
+// 	},
+// });
