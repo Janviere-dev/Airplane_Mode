@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In – Airplane Mode</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* LEFT PANEL */
+    .left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      width: 140px;
+      height: 140px;
+      position: relative;
+    }
+
+    .brand-logo svg { width: 100%; height: 100%; }
+
+    .brand-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0b1f4a;
+      letter-spacing: -0.5px;
+    }
+
+    /* RIGHT PANEL */
+    .right {
+      flex: 1;
+      background: #1a6bff;
+      border-radius: 48px 0 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    /* CARD */
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.8rem 2.4rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    .card-welcome {
+      text-align: center;
+      color: #6b7a99;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0b1f4a;
+      margin-bottom: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.4rem; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e2b3c;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid #d0daf7;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      color: #1e2b3c;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f9faff;
+    }
+    input:focus { border-color: #1a6bff; background: #fff; }
+
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 3rem; }
+    .toggle-pw {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #6b7a99;
+      font-size: 1.1rem;
+    }
+
+    .form-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+      margin-bottom: 1.6rem;
+    }
+    .form-links a { color: #1a6bff; font-weight: 600; text-decoration: none; }
+    .form-links span { color: #6b7a99; }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.95rem;
+      background: #1a6bff;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-login:hover { background: #0f4fc7; transform: translateY(-1px); }
+    .btn-login:disabled { background: #a0b8f0; cursor: not-allowed; transform: none; }
+
+    .error-msg {
+      background: #fce4ec;
+      color: #c62828;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .left { padding: 3rem 2rem 2rem; flex: none; }
+      .right { border-radius: 40px 40px 0 0; flex: 1; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT: BRANDING -->
+  <div class="left">
+    <div class="brand-logo">
+      <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="70" r="65" fill="#1a6bff" />
+        <circle cx="70" cy="70" r="32" fill="white" />
+        <path d="M70 5 A65 65 0 0 1 135 70" stroke="white" stroke-width="14" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-name">Airplane Mode</div>
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="right">
+    <div class="card">
+      <p class="card-welcome">Welcome to Airplane Mode</p>
+      <h1 class="card-title">Log in</h1>
+
+      <div class="error-msg" id="error-msg"></div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="text" id="email" name="email" placeholder="Email address or Username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="Password" required />
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Toggle password">👁</button>
+          </div>
+        </div>
+
+        <div class="form-links">
+          <span>No Account ? <a href="/signup">Sign up</a></span>
+          <a href="/forgot-password">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-login" id="login-btn">Log in</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorMsg = document.getElementById('error-msg');
+    const loginBtn = document.getElementById('login-btn');
+    const togglePw = document.getElementById('toggle-pw');
+    const pwInput = document.getElementById('password');
+
+    togglePw.addEventListener('click', () => {
+      pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+      togglePw.textContent = pwInput.type === 'password' ? '👁' : '🙈';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorMsg.classList.remove('show');
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Logging in…';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/method/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Frappe-CSRF-Token': 'fetch' },
+          body: new URLSearchParams({ usr: email, pwd: password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.message === 'Logged In') {
+          const next = new URLSearchParams(window.location.search).get('next');
+          if (next) { window.location.href = next; return; }
+
+          const rolesRes = await fetch('/api/method/airplane_mode.api.get_my_roles');
+          const rolesData = await rolesRes.json();
+          const roles = rolesData.message || [];
+
+          if (roles.includes('Airport Authority Personnel')) {
+            window.location.href = '/app';
+          } else {
+            window.location.href = '/app';
+          }
+        } else {
+          throw new Error(data.message || data.exc_type || 'Invalid email or password.');
+        }
+      } catch (err) {
+        errorMsg.textContent = err.message || 'Login failed. Please try again.';
+        errorMsg.classList.add('show');
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Log in';
+      }
+    });
+  </script>
+</body>
+</html>

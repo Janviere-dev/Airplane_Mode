@@ -1,0 +1,82 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"Aw8qcgvOiB\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Airport Authority Personnel Dashboard</span>\",\"col\":12}},{\"id\":\"C-Iph62f-Q\",\"type\":\"paragraph\",\"data\":{\"text\":\"Shortcuts\",\"col\":12}},{\"id\":\"yH5dJDNvK0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Airplanes\",\"col\":3}},{\"id\":\"UBOVyiKJHM\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Airplane Flight\",\"col\":3}},{\"id\":\"3pz6PtQb73\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Airport\",\"col\":3}},{\"id\":\"zL6v_aV-W5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Source Airport\",\"col\":3}},{\"id\":\"5RkPX3XUOV\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Airplane Ticket Add-on Type\",\"col\":3}},{\"id\":\"VFqmKxLaUm\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Airline\",\"col\":3}}]",
+ "creation": "2026-04-21 13:49:35.582863",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "insert-above",
+ "idx": 0,
+ "indicator_color": "yellow",
+ "is_hidden": 0,
+ "label": "Airport Authority Personnel",
+ "links": [],
+ "modified": "2026-04-21 14:35:52.611357",
+ "modified_by": "Administrator",
+ "module": "Airpalne Mode",
+ "name": "Airport Authority Personnel",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Airport Authority Personnel"
+  }
+ ],
+ "sequence_id": 7.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Airplanes",
+   "link_to": "Airplane",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Airplane Flight",
+   "link_to": "Airplane Flight",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Airport",
+   "link_to": "Airport",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Source Airport",
+   "link_to": "Source Airport",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Airplane Ticket Add-on Type",
+   "link_to": "Airplane Ticket Add-on Type",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Airline",
+   "link_to": "Airline",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "Airport Authority Personnel"
+}

@@ -9,23 +9,24 @@
   "section_break_vdbs",
   "amended_from",
   "passenger",
-  "source_airport",
+  "status",
   "source_airport_code",
   "column_break_wjue",
   "flight",
-  "destination_airport",
+  "seat",
   "destination_airport_code",
+  "section_break_rowx",
+  "column_break_usrw",
+  "add_ons",
+  "section_break_uuao",
+  "filght_price",
+  "column_break_phpi",
+  "total_amount",
   "departure_details_section",
   "departure_date",
   "departure_time",
   "column_break_ladq",
-  "duration_of_flight",
-  "status",
-  "section_break_rowx",
-  "column_break_usrw",
-  "filght_price",
-  "add_ons",
-  "total_amount"
+  "duration_of_flight"
  ],
  "fields": [
   {
@@ -51,26 +52,11 @@
    "reqd": 1
   },
   {
-   "fieldname": "destination_airport",
-   "fieldtype": "Link",
-   "label": "Destination Airport",
-   "options": "Destination Airport",
-   "reqd": 1
-  },
-  {
-   "fetch_from": "source_airport.code",
+   "fetch_from": "flight.source_airport_code",
    "fieldname": "source_airport_code",
    "fieldtype": "Data",
-   "in_list_view": 1,
    "label": "Source Airport Code",
    "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fieldname": "source_airport",
-   "fieldtype": "Link",
-   "label": "Source Airport",
-   "options": "Source Airport",
    "reqd": 1
   },
   {
@@ -81,14 +67,13 @@
    "fieldname": "flight",
    "fieldtype": "Link",
    "label": "Flight",
-   "options": "Airplane",
+   "options": "Airplane Flight",
    "reqd": 1
   },
   {
-   "fetch_from": "destination_airport.code",
+   "fetch_from": "flight.destination_airport_code",
    "fieldname": "destination_airport_code",
    "fieldtype": "Data",
-   "in_list_view": 1,
    "label": "Destination Airport Code ",
    "read_only": 1,
    "reqd": 1
@@ -99,6 +84,7 @@
    "label": "Departure Details"
   },
   {
+   "fetch_from": "flight.date_of_departure",
    "fieldname": "departure_date",
    "fieldtype": "Date",
    "in_standard_filter": 1,
@@ -106,6 +92,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "flight.time_of_departure",
    "fieldname": "departure_time",
    "fieldtype": "Time",
    "label": "Departure Time",
@@ -116,6 +103,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "fetch_from": "flight.duration",
    "fieldname": "duration_of_flight",
    "fieldtype": "Duration",
    "label": "Duration of flight",
@@ -142,22 +130,39 @@
    "options": "Airplane Ticket Add-on Item"
   },
   {
+   "fetch_from": "flight.flight_price",
    "fieldname": "filght_price",
    "fieldtype": "Currency",
+   "in_list_view": 1,
    "label": "Flight Price",
+   "read_only": 1,
    "reqd": 1
   },
   {
    "fieldname": "total_amount",
    "fieldtype": "Currency",
    "label": "Total Amount"
+  },
+  {
+   "fieldname": "seat",
+   "fieldtype": "Data",
+   "label": "Seat",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_uuao",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_phpi",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-04-13 13:53:46.479590",
+ "modified": "2026-04-21 12:20:43.289733",
  "modified_by": "Administrator",
  "module": "Airpalne Mode",
  "name": "Airplane Ticket",
@@ -175,6 +180,28 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Agent",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Airport Authority Personnel",
+   "share": 1
   }
  ],
  "row_format": "Dynamic",

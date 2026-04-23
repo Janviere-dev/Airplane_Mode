@@ -1,0 +1,42 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"NLEoduIJKW\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Travel Agent Dashboard</span>\",\"col\":12}},{\"id\":\"Q-w1qwjTEH\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Book Ticket\",\"col\":3}}]",
+ "creation": "2026-04-21 13:47:39.578745",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "getting-started",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Travel Agent",
+ "links": [],
+ "modified": "2026-04-21 14:35:29.747763",
+ "modified_by": "Administrator",
+ "module": "Airpalne Mode",
+ "name": "Travel Agent",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Travel Agent"
+  }
+ ],
+ "sequence_id": 6.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Book Ticket",
+   "link_to": "Airplane Ticket",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "Travel Agent"
+}

@@ -137,11 +137,11 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-doc_events = {
-	"Airplane Ticket": {
-        "before_submit": "airplane_mode.airpalne_mode.doctype.airplane_ticket.airplane_ticket.before_submit_airplane_ticket"
-    }
-}
+# doc_events = {
+# 	"Airplane Ticket": {
+#         "before_submit": "airplane_mode.airpalne_mode.doctype.airplane_ticket.airplane_ticket.before_submit_airplane_ticket"
+#     }
+# }
 
 
 # Scheduled Tasks
